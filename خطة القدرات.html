@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>خطة مذاكرة القدرات</title>
+  <style>
+    :root{
+      --light-brown: #d2b48c;
+      --white: #ffffff;
+      --panel: rgba(255,255,255,0.08);
+      --panel-border: rgba(255,255,255,0.18);
+      --glass: rgba(255,255,255,0.06);
+      --radius: 14px;
+    }
+    html,body{height:100%;margin:0;font-family: "Tahoma", "Arial", sans-serif;background:var(--light-brown);color:var(--white);}
+    a{color:var(--white);text-decoration:none}
+    .app{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px;}
+    header{width:100%;max-width:980px;display:flex;justify-content:center;margin-bottom:18px}
+    .title{font-weight:800;font-size:34px;text-align:center;margin-top:6px}
+    .subtitle-links{margin-top:36px;display:flex;flex-direction:column;gap:18px;align-items:center}
+    .link-btn{background:var(--panel);border:1px solid var(--panel-border);padding:14px 18px;border-radius:12px;min-width:240px;text-align:center;font-weight:700;cursor:pointer;transition:transform .14s,opacity .12s}
+    .link-btn:hover{transform:translateY(-6px);opacity:.98}
+    .container{width:100%;max-width:980px;margin-top:18px}
+    .panel{background:var(--panel);border:1px solid var(--panel-border);padding:16px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    .grid{display:grid;gap:12px}
+    .grid.cols-4{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+    .day-btn{padding:12px;border-radius:12px;background:transparent;border:1px solid var(--panel-border);cursor:pointer}
+    .task{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:var(--glass);border:1px solid var(--panel-border);margin-bottom:10px}
+    .task .label{font-weight:600}
+    .task .status{font-size:14px;opacity:.95}
+    .controls{display:flex;gap:8px}
+    .icon-btn{padding:8px;border-radius:10px;border:none;cursor:pointer;background:rgba(255,255,255,0.06);min-width:44px}
+    .back{font-size:14px;opacity:.9;cursor:pointer;margin-bottom:12px;display:inline-block}
+    footer{margin-top:28px;opacity:.9}
+    /* small responsive */
+    @media (min-width:600px){ .title{font-size:44px} .link-btn{min-width:320px} }
+  </style>
+</head>
+<body>
+  <div id="app" class="app">
+    <header><div class="title">خطة مذاكرة القدرات</div></header>
+
+    <main class="container">
+      <!-- Home -->
+      <section id="home" class="panel">
+        <div style="text-align:center">
+          <div class="subtitle-links">
+            <div class="link-btn" data-action="open" data-target="kmi">خطة الكمي</div>
+            <div class="link-btn" data-action="open" data-target="verbal">خطة اللفظي</div>
+          </div>
+        </div>
+        <div style="margin-top:18px" class="panel">
+          <p>واجهة تفاعلية بسيطة: اختر الخطة للانتقال إلى المهام اليومية. حالة كل مهمة تُحفَظ محليًا في المتصفح.</p>
+        </div>
+      </section>
+
+      <!-- KMI days -->
+      <section id="kmi" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2 style="margin-top:6px">خطة الكمي</h2>
+        <div class="grid cols-4" id="kmi-days" style="margin-top:12px"></div>
+      </section>
+
+      <!-- KMI Day detail -->
+      <section id="kmi-day" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2 id="kmi-day-title"></h2>
+        <div style="margin-top:12px" id="kmi-day-tasks"></div>
+      </section>
+
+      <!-- Verbal menu -->
+      <section id="verbal" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2>خطة اللفظي</h2>
+        <div style="margin-top:12px" class="grid">
+          <div class="link-btn" data-action="open" data-target="verbal-analogy">التناظر اللفظي</div>
+          <div class="link-btn" data-action="open" data-target="verbal-completion">اكمال الجمل</div>
+          <div class="link-btn" data-action="open" data-target="verbal-context">الخطا السياقي</div>
+          <div class="link-btn" data-action="open" data-target="verbal-reading">استيعاب المقروء</div>
+        </div>
+      </section>
+
+      <!-- Verbal sub pages -->
+      <section id="verbal-analogy" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2>التناظر اللفظي</h2>
+        <div id="analogy-tasks" style="margin-top:12px"></div>
+      </section>
+
+      <section id="verbal-completion" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2>اكمال الجمل</h2>
+        <div id="completion-tasks" style="margin-top:12px"></div>
+      </section>
+
+      <section id="verbal-context" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2>الخطا السياقي</h2>
+        <div id="context-tasks" style="margin-top:12px"></div>
+      </section>
+
+      <section id="verbal-reading" class="panel" style="display:none">
+        <div class="back" data-action="back">← رجوع</div>
+        <h2>استيعاب المقروء</h2>
+        <div id="reading-tasks" style="margin-top:12px"></div>
+      </section>
+
+    </main>
+
+    <footer>تم التصميم — واجهة قابلة للتعديل حسب طلبك</footer>
+  </div>
+
+<script>
+(function(){
+  // simple view router
+  const views = ['home','kmi','kmi-day','verbal','verbal-analogy','verbal-completion','verbal-context','verbal-reading'];
+  function show(id){ views.forEach(v=>document.getElementById(v).style.display = (v===id?'block':'none')); window.scrollTo({top:0,behavior:'smooth'}); }
+  // initial
+  show('home');
+
+  // wire buttons
+  document.querySelectorAll('[data-action="open"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const t = el.dataset.target;
+      if(t === 'kmi') { renderKmiDays(); show('kmi'); }
+      else if(t === 'verbal') { show('verbal'); }
+      else if(t.startsWith('verbal-')) { renderVerbal(t.replace('verbal-','')); show('verbal-'+t.replace('verbal-','')); }
+    });
+  });
+  document.querySelectorAll('.back').forEach(b=>b.addEventListener('click', ()=>{ show('home'); }));
+
+  // KMI days
+  function renderKmiDays(){
+    const container = document.getElementById('kmi-days');
+    container.innerHTML = '';
+    for(let i=1;i<=20;i++){
+      const btn = document.createElement('button');
+      btn.className = 'day-btn';
+      btn.textContent = 'يوم رقم ' + i;
+      btn.addEventListener('click', ()=> openKmiDay(i));
+      container.appendChild(btn);
+    }
+  }
+  function openKmiDay(n){
+    document.getElementById('kmi-day-title').textContent = 'خطة الكمي — يوم رقم ' + n;
+    const tasks = document.getElementById('kmi-day-tasks');
+    tasks.innerHTML = '';
+    // single task per day: اكمال ١٠٠ سؤال
+    const id = 'kmi:'+n+':1';
+    tasks.appendChild(createTaskElement(id, 'اكمال ١٠٠ سؤال', 'تم انهاء مهمة اليوم', 'لم يتم اكمال المهمه'));
+    show('kmi-day');
+  }
+
+  // Verbal rendering
+  function renderVerbal(key){
+    if(key === 'analogy') renderTasks('analogy-tasks', 'analogy', 10);
+    if(key === 'completion') renderTasks('completion-tasks', 'completion', 5);
+    if(key === 'context') renderTasks('context-tasks', 'context', 5);
+    if(key === 'reading') renderTasks('reading-tasks', 'reading', 20);
+  }
+  function renderTasks(containerId, prefix, count){
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    for(let i=1;i<=count;i++){
+      const id = 'verbal:'+prefix+':'+i;
+      container.appendChild(createTaskElement(id, '٢ فيديو — مهمة رقم ' + i, 'تم اكمال مهمة اليوم', 'لم تكتمل مهمة اليوم'));
+    }
+  }
+
+  // create task element
+  function createTaskElement(id, label, doneText, notDoneText){
+    const wrapper = document.createElement('div');
+    wrapper.className = 'task';
+    const left = document.createElement('div');
+    left.style.display='flex'; left.style.flexDirection='column';
+    const lab = document.createElement('div'); lab.className='label'; lab.textContent = label;
+    const status = document.createElement('div'); status.className='status';
+    left.appendChild(lab); left.appendChild(status);
+    const controls = document.createElement('div'); controls.className='controls';
+    const btnOk = document.createElement('button'); btnOk.className='icon-btn'; btnOk.textContent='✔'; btnOk.title='صح';
+    const btnNo = document.createElement('button'); btnNo.className='icon-btn'; btnNo.textContent='✖'; btnNo.title='خطأ';
+    controls.appendChild(btnOk); controls.appendChild(btnNo);
+    wrapper.appendChild(left); wrapper.appendChild(controls);
+
+    // load saved state
+    const saved = localStorage.getItem('task:'+id) || 'none';
+    updateStatus(saved);
+
+    btnOk.addEventListener('click', ()=>{ localStorage.setItem('task:'+id,'done'); updateStatus('done'); });
+    btnNo.addEventListener('click', ()=>{ localStorage.setItem('task:'+id,'notdone'); updateStatus('notdone'); });
+
+    function updateStatus(s){
+      if(s === 'done'){ status.textContent = doneText; status.style.opacity = '1'; }
+      else if(s === 'notdone'){ status.textContent = notDoneText; status.style.opacity = '1'; }
+      else { status.textContent = ''; status.style.opacity = '0.85'; }
+    }
+
+    return wrapper;
+  }
+
+  // expose some helpers to window for debugging
+  window._app = { show, renderKmiDays, renderVerbal };
+})();
+</script>
+
+</body>
+</html>
